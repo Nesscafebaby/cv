@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Romain Díaz de León — CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #10141b;
+    --surface: #171d27;
+    --surface-2: #1d2431;
+    --border: #2a3242;
+    --text: #e7e9ee;
+    --muted: #8a93a3;
+    --teal: #52d1ac;
+    --amber: #f2a65a;
+    --rose: #e0708a;
+    --radius: 10px;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior: auto; }
+    *{ animation: none !important; transition: none !important; }
+  }
+  body{
+    margin:0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); line-height:1.6;
+  }
+  a{ color: var(--teal); }
+  a:focus-visible, button:focus-visible{
+    outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 4px;
+  }
+
+  /* ---------- Window chrome ---------- */
+  .window{
+    max-width: 1180px; margin: 28px auto; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
+    box-shadow: 0 30px 80px -30px rgba(0,0,0,.6);
+  }
+  .titlebar{
+    display:flex; align-items:center; gap:10px; padding: 12px 16px;
+    background: var(--surface-2); border-bottom: 1px solid var(--border);
+  }
+  .dot{ width:11px; height:11px; border-radius:50%; }
+  .dot.red{ background:#e0708a; } .dot.yellow{ background:#f2a65a; } .dot.green{ background:#52d1ac; }
+  .titlebar .filename{
+    margin-left: 10px; font-family: var(--mono); font-size: 12.5px; color: var(--muted);
+  }
+
+  /* ---------- Tab bar ---------- */
+  .tabbar{
+    display:flex; overflow-x:auto; background: var(--surface); border-bottom:1px solid var(--border);
+    scrollbar-width: thin;
+  }
+  .tab{
+    font-family: var(--mono); font-size: 12.5px; padding: 10px 18px; color: var(--muted);
+    border-right: 1px solid var(--border); white-space: nowrap; cursor: pointer;
+    background: transparent; border-top:none; border-bottom: 2px solid transparent; border-left:none;
+  }
+  .tab.active{ color: var(--text); border-bottom-color: var(--teal); background: var(--surface-2); }
+  .tab:hover{ color: var(--text); }
+
+  /* ---------- Layout: sidebar + main ---------- */
+  .layout{ display:flex; min-height: 640px; }
+  .sidebar{
+    width: 250px; flex-shrink:0; background: var(--surface); border-right: 1px solid var(--border);
+    padding: 18px 10px; font-family: var(--mono); font-size: 13px;
+  }
+  .sidebar .tree-label{ color: var(--muted); font-size: 11px; letter-spacing: .08em; padding: 4px 10px 10px; text-transform: uppercase; }
+  .sidebar nav a{
+    display:flex; align-items:center; gap:8px; text-decoration:none; color: var(--muted);
+    padding: 7px 10px; border-radius: 6px; margin: 1px 0;
+  }
+  .sidebar nav a:hover{ background: var(--surface-2); color: var(--text); }
+  .sidebar nav a.current{ background: var(--surface-2); color: var(--teal); }
+  .sidebar nav a .icon{ opacity:.7; }
+  .sidebar .contact{ margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--border); }
+  .sidebar .contact a{ display:block; padding: 6px 10px; color: var(--muted); text-decoration:none; font-size: 12.5px; }
+  .sidebar .contact a:hover{ color: var(--teal); }
+
+  main{ flex:1; min-width:0; padding: 34px 44px 60px; }
+  @media (max-width: 780px){
+    .layout{ flex-direction:column; }
+    .sidebar{ width:100%; border-right:none; border-bottom:1px solid var(--border); }
+    main{ padding: 26px 20px 50px; }
+  }
+
+  /* code-comment style intro line for each section */
+  .comment{ font-family: var(--mono); color: var(--muted); font-size: 13px; margin: 0 0 6px; }
+  .comment .slashes{ color: #5a6577; }
+
+  section{ margin-bottom: 44px; scroll-margin-top: 20px; }
+  section:first-of-type{ margin-top: 0; }
+
+  h1.name{
+    font-family: var(--mono); font-weight: 700; font-size: clamp(28px, 4vw, 40px);
+    margin: 0 0 6px; letter-spacing: -0.01em;
+  }
+  h1.name .punct{ color: var(--teal); }
+  .role{ font-family: var(--sans); color: var(--amber); font-size: 16px; font-weight:600; margin: 0 0 18px; }
+  .lead{ color: var(--text); font-size: 15.5px; max-width: 640px; }
+  .lead .kw{ color: var(--teal); }
+  .lead .str{ color: var(--amber); }
+
+  h2.h{
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--teal); margin: 0 0 16px; display:flex; align-items:center; gap:8px;
+  }
+  h2.h::before{ content: '#'; color: #4a5568; }
+
+  .entry{ margin-bottom: 18px; }
+  .entry:last-child{ margin-bottom:0; }
+  .entry-head{ display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap; }
+  .entry-title{ font-weight:600; font-size: 15.5px; }
+  .entry-sub{ color: var(--muted); font-size: 13.5px; font-style: italic; }
+  .entry-date{ font-family: var(--mono); font-size: 12px; color: var(--muted); white-space:nowrap; }
+  .entry ul{ margin: 8px 0 0; padding-left: 20px; color: #c7ccd4; font-size: 14.5px; }
+  .entry li{ margin-bottom: 4px; }
+
+  .pill-row{ display:flex; flex-wrap:wrap; gap:8px; margin-top: 4px; }
+  .pill{
+    font-family: var(--mono); font-size: 12.5px; padding: 5px 11px; border-radius: 6px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+  }
+  .pill.lang{ color: var(--teal); border-color: rgba(82,209,172,.35); }
+  .pill.tool{ color: var(--amber); border-color: rgba(242,166,90,.35); }
+
+  .grid2{ display:grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  @media (max-width: 620px){ .grid2{ grid-template-columns: 1fr; } }
+
+  .bar-row{ display:flex; align-items:center; gap:12px; margin-bottom: 10px; }
+  .bar-label{ width: 90px; font-family: var(--mono); font-size: 13px; flex-shrink:0; }
+  .bar-track{ flex:1; height: 6px; background: var(--surface-2); border-radius: 4px; overflow:hidden; }
+  .bar-fill{ height:100%; background: linear-gradient(90deg, var(--teal), #3fb392); border-radius: 4px; }
+
+  footer.statusbar{
+    background: var(--surface-2); border-top: 1px solid var(--border); padding: 8px 16px;
+    font-family: var(--mono); font-size: 11.5px; color: var(--muted);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;
+  }
+  footer.statusbar .ok{ color: var(--teal); }
+</style>
+</head>
+<body>
+
+<div class="window">
+  <div class="titlebar">
+    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+    <span class="filename">romain-diaz — cv.dev</span>
+  </div>
+
+  <div class="tabbar">
+    <button class="tab active" data-target="#about">cv.md</button>
+    <button class="tab" data-target="#habilidades">skills.json</button>
+    <button class="tab" data-target="#proyectos">projects/</button>
+    <button class="tab" data-target="#contacto">contacto.txt</button>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="tree-label">Explorador</div>
+      <nav>
+        <a href="#about" class="icon-link"><span class="icon">📄</span>sobre-mi.md</a>
+        <a href="#educacion"><span class="icon">🎓</span>educacion.md</a>
+        <a href="#habilidades"><span class="icon">🛠️</span>habilidades.json</a>
+        <a href="#proyectos"><span class="icon">📁</span>proyectos/</a>
+        <a href="#experiencia"><span class="icon">💼</span>experiencia.log</a>
+        <a href="#idiomas"><span class="icon">🌐</span>idiomas.txt</a>
+        <a href="#soft"><span class="icon">🤝</span>soft-skills.md</a>
+      </nav>
+      <div class="contact" id="contacto">
+        <a href="mailto:eliodiazguapo2@gmail.com">✉ eliodiazguapo2@gmail.com</a>
+        <a href="https://github.com/Nesscafebaby" target="_blank" rel="noopener">⌥ github.com/Nesscafebaby</a>
+        <a href="https://www.linkedin.com/in/romain-elioenai-d%C3%ADaz-de-le%C3%B3n-guerrero-925a75288/" target="_blank" rel="noopener">in/ LinkedIn</a>
+        <a href="#">📍 Aguascalientes, México</a>
+      </div>
+    </aside>
+
+    <main>
+      <section id="about">
+        <p class="comment"><span class="slashes">//</span> archivo: sobre-mi.md</p>
+        <h1 class="name">Romain Elioenai Díaz de León Guerrero<span class="punct">_</span></h1>
+        <p class="role">Estudiante de Ingeniería en Sistemas Computacionales</p>
+        <p class="lead">
+          Estudiante en formación con base técnica previa como <span class="kw">Técnico en Programación</span>.
+          Experiencia práctica en <span class="str">soporte IT</span> y en el desarrollo de un proyecto de
+          <span class="str">realidad aumentada</span> aplicado a la educación. Interés particular en desarrollo
+          de software, bases de datos y tecnologías interactivas, con capacidad de aprendizaje autónomo.
+        </p>
+      </section>
+
+      <section id="educacion">
+        <h2 class="h">educacion</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Ingeniería en Sistemas Computacionales</span>
+            <span class="entry-date">2023 — presente</span>
+          </div>
+          <div class="entry-sub">Universidad — Aguascalientes, México</div>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Técnico en Programación</span>
+            <span class="entry-date">2020 — 2023</span>
+          </div>
+          <div class="entry-sub">Bachillerato Técnico</div>
+        </div>
+      </section>
+
+      <section id="habilidades">
+        <h2 class="h">habilidades</h2>
+        <div class="grid2">
+          <div>
+            <p class="comment"><span class="slashes">//</span> lenguajes</p>
+            <div class="pill-row">
+              <span class="pill lang">C++</span><span class="pill lang">C#</span><span class="pill lang">Python</span>
+              <span class="pill lang">Java</span><span class="pill lang">PHP</span><span class="pill lang">JavaScript</span>
+              <span class="pill lang">SQL</span><span class="pill lang">TypeScript</span>
+            </div>
+          </div>
+          <div>
+            <p class="comment"><span class="slashes">//</span> herramientas</p>
+            <div class="pill-row">
+              <span class="pill tool">Git &amp; GitHub</span><span class="pill tool">Unity</span>
+              <span class="pill tool">SQL / bases de datos</span><span class="pill tool">Windows</span>
+              <span class="pill tool">Linux</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="proyectos">
+        <h2 class="h">proyectos</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Aplicación de Realidad Aumentada Educativa</span>
+            <span class="entry-date">CIMAT Zacatecas</span>
+          </div>
+          <ul>
+            <li>Desarrollo en Unity de una aplicación de realidad aumentada orientada a apoyar procesos de enseñanza-aprendizaje.</li>
+            <li>Programación de la lógica de interacción y renderizado de contenido AR con C#.</li>
+          </ul>
+          <div class="pill-row" style="margin-top:10px">
+            <span class="pill lang">Unity</span><span class="pill lang">C#</span><span class="pill tool">Realidad Aumentada</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="experiencia">
+        <h2 class="h">experiencia</h2>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Soporte IT — Centris Aguascalientes</span>
+            <span class="entry-date">ene 2024 — ago 2024</span>
+          </div>
+          <ul>
+            <li>Atención y resolución de incidencias técnicas de hardware y software para usuarios internos.</li>
+            <li>Configuración y mantenimiento de equipos de cómputo.</li>
+          </ul>
+        </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Soporte IT</span>
+            <span class="entry-date">feb 2025 — actualidad</span>
+          </div>
+          <ul>
+            <li>Diagnóstico y solución de problemas técnicos, brindando soporte continuo a usuarios.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="idiomas">
+        <h2 class="h">idiomas</h2>
+        <div class="bar-row">
+          <span class="bar-label">Español</span>
+          <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+          <span class="entry-date">Nativo</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Inglés</span>
+          <div class="bar-track"><div class="bar-fill" style="width:70%"></div></div>
+          <span class="entry-date">B2</span>
+        </div>
+      </section>
+
+      <section id="soft">
+        <h2 class="h">soft-skills</h2>
+        <div class="pill-row">
+          <span class="pill">Trabajo en equipo</span>
+          <span class="pill">Resolución de problemas</span>
+          <span class="pill">Aprendizaje autónomo</span>
+          <span class="pill">Adaptabilidad</span>
+          <span class="pill">Comunicación efectiva</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="statusbar">
+    <span><span class="ok">●</span> disponible para prácticas y proyectos</span>
+    <span>UTF-8 · CV.dev · Aguascalientes, MX</span>
+  </footer>
+</div>
+
+<script>
+  // Highlight current section link on scroll
+  const links = document.querySelectorAll('.sidebar nav a');
+  const sections = Array.from(links).map(l => document.querySelector(l.getAttribute('href')));
+  const tabs = document.querySelectorAll('.tab');
+
+  const setCurrent = () => {
+    let idx = 0;
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 120) idx = i; });
+    links.forEach((l, i) => l.classList.toggle('current', i === idx));
+
+    // Sync tab bar to whichever section is active, when that section has a matching tab
+    const currentHref = links[idx] ? links[idx].getAttribute('href') : null;
+    let matched = false;
+    tabs.forEach(t => {
+      const isMatch = t.dataset.target === currentHref;
+      t.classList.toggle('active', isMatch);
+      if (isMatch) matched = true;
+    });
+    if (!matched) tabs.forEach(t => t.classList.remove('active'));
+  };
+  document.addEventListener('scroll', setCurrent, { passive: true });
+  setCurrent();
+
+  // Tabs act as real navigation to their target section
+  tabs.forEach(t => t.addEventListener('click', () => {
+    const target = document.querySelector(t.dataset.target);
+    if (!target) return;
+    tabs.forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+</script>
+
+</body>
+</html>
